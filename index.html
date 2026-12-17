@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b4e">
+  <meta name="description" content="Women Safety and Rural Employment Agency - Safe. Skilled. Self-reliant. For Tamil Nadu.">
+  <title>Women Safety & Rural Employment Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main id="introScreen" class="intro-screen">
+    <div class="intro-shade"></div>
+    <div class="intro-content">
+      <div class="brand-mark">✦ <span>WOMEN CARE</span></div>
+      <p class="eyebrow" data-i18n="welcome">A safer, stronger tomorrow</p>
+      <h1 data-i18n="projectTitle">Women Safety and<br>Rural Employment Agency</h1>
+      <p class="intro-tagline" data-i18n="tagline">Safe. Skilled. Self-reliant. For Tamil Nadu.</p>
+      <div class="intro-points">
+        <span>◈ <b data-i18n="womenSafety">Women Safety</b></span>
+        <span>▣ <b data-i18n="ruralEmployment">Rural Employment</b></span>
+        <span>↗ <b data-i18n="empowerment">Empowerment</b></span>
+      </div>
+      <button class="btn btn-accent btn-large" id="getStartedBtn"><span data-i18n="getStarted">Get Started</span> <span>→</span></button>
+    </div>
+    <div class="intro-footer" data-i18n="footerLine">Strong Women • Strong Tamil Nadu</div>
+  </main>
+
+  <section id="authScreen" class="auth-screen hidden">
+    <div class="auth-art">
+      <div class="auth-art-overlay"></div>
+      <div class="auth-art-copy">
+        <span class="brand-mark">✦ WOMEN CARE</span>
+        <h2 data-i18n="authHeading">Your safety. Your skills. Your future.</h2>
+        <p data-i18n="authSub">One platform for support and opportunity.</p>
+      </div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-topline">
+        <span class="brand-small">WOMEN CARE</span>
+        <label class="language-label"><span data-i18n="language">Language</span>
+          <select id="authLanguage" aria-label="Choose language">
+            <option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option>
+            <option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option>
+          </select>
+        </label>
+      </div>
+      <div class="auth-card">
+        <p class="eyebrow" data-i18n="welcomeBack">WELCOME</p>
+        <h1 id="authHeading" data-i18n="login">Login</h1>
+        <p class="muted" data-i18n="loginSub">Sign in to continue to your account.</p>
+        <form id="authForm">
+          <div id="nameField" class="field hidden"><label for="authName" data-i18n="fullName">Full name</label><input id="authName" autocomplete="name" placeholder="Your name"></div>
+          <div class="field"><label for="authEmail" data-i18n="email">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+          <div class="field"><label for="authPassword" data-i18n="password">Password</label><div class="password-wrap"><input id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters" required><button type="button" class="show-password" id="togglePassword" aria-label="Show password">Show</button></div></div>
+          <div id="roleField" class="field hidden"><label for="authRole" data-i18n="accountType">Account type</label><select id="authRole"><option value="seeker">Job seeker</option><option value="employer">Job provider</option></select></div>
+          <button class="btn btn-primary btn-block" id="authSubmit" type="submit" data-i18n="login">Login</button>
+        </form>
+        <p class="auth-switch"><span id="switchPrompt" data-i18n="noAccount">Don't have an account?</span> <button id="switchAuth" class="text-button" type="button" data-i18n="createAccount">Create an account</button></p>
+        <p class="demo-note" data-i18n="demoNote">Demo mode works without Firebase. Add your Firebase settings to enable online accounts.</p>
+      </div>
+      <div class="auth-bottom" data-i18n="languagesFooter">Tamil, Hindi, Telugu, Kannada, Malayalam</div>
+    </div>
+  </section>
+
+  <div id="appScreen" class="app-screen hidden">
+    <header class="topbar">
+      <a class="brand" href="#" id="brandHome"><span class="brand-icon">✦</span><span>WOMEN CARE<small>Safety • Skills • Opportunity</small></span></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard" data-i18n="home">Home</button>
+        <div class="nav-dropdown"><button class="nav-link" data-page="safety" data-i18n="womenSafety">Women Safety ▾</button>
+          <div class="dropdown-menu"><button data-page="safety" data-i18n="safetyDashboard">Safety dashboard</button><button data-page="contacts" data-i18n="emergencyContacts">Emergency contacts</button><button data-page="safetyTips" data-i18n="safetyTips">Safety tips</button></div>
+        </div>
+        <div class="nav-dropdown"><button class="nav-link" data-page="jobs" data-i18n="ruralEmployment">Employment ▾</button>
+          <div class="dropdown-menu"><button data-page="jobs" data-i18n="findJobs">Find jobs</button><button data-page="applications" data-i18n="myApplications">My applications</button><button data-page="training" data-i18n="skillTraining">Skill training</button><button data-page="marketplace" data-i18n="marketplace">Marketplace</button></div>
+        </div>
+        <button class="nav-link" data-page="profile" data-i18n="profile">Profile</button>
+        <button class="nav-link" data-page="about" data-i18n="about">About</button>
+      </nav>
+      <div class="top-actions"><select id="appLanguage" aria-label="Language"><option value="en">EN</option><option value="ta">தமிழ்</option><option value="hi">हिंदी</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option></select><button class="avatar-button" id="profileShortcut" aria-label="Open profile">U</button><button class="btn-logout" id="logoutBtn" data-i18n="logout">Logout</button><button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button></div>
+    </header>
+    <nav id="mobileNav" class="mobile-nav hidden">
+      <button data-page="dashboard" data-i18n="home">Home</button><button data-page="safety" data-i18n="womenSafety">Women Safety</button><button data-page="contacts" data-i18n="emergencyContacts">Emergency Contacts</button><button data-page="jobs" data-i18n="findJobs">Find Jobs</button><button data-page="applications" data-i18n="myApplications">My Applications</button><button data-page="training" data-i18n="skillTraining">Skill Training</button><button data-page="marketplace" data-i18n="marketplace">Marketplace</button><button data-page="profile" data-i18n="profile">Profile</button><button data-page="about" data-i18n="about">About</button>
+    </nav>
+
+    <main class="main-content">
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-banner"><div><p class="eyebrow" data-i18n="welcomeTo">WELCOME TO WOMEN CARE</p><h1><span data-i18n="hello">Hello</span>, <span id="welcomeName">Friend</span> 👋</h1><p data-i18n="dashboardIntro">Your safety and opportunities, all in one place.</p></div><div class="welcome-badge">தமிழ்நாடு<br><b>Women First</b></div></div>
+        <div class="quick-grid">
+          <button class="quick-card safety-quick" data-page="safety"><span class="quick-icon">♡</span><span><b data-i18n="womenSafety">Women Safety</b><small data-i18n="safetyQuick">Emergency support and safety tools</small></span><span class="arrow">→</span></button>
+          <button class="quick-card job-quick" data-page="jobs"><span class="quick-icon">▣</span><span><b data-i18n="findJobs">Find Jobs</b><small data-i18n="jobsQuick">Explore nearby opportunities</small></span><span class="arrow">→</span></button>
+          <button class="quick-card training-quick" data-page="training"><span class="quick-icon">✧</span><span><b data-i18n="skillTraining">Skill Training</b><small data-i18n="trainingQuick">Learn and build your skills</small></span><span class="arrow">→</span></button>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="explore">EXPLORE</p><h2 data-i18n="opportunities">Opportunities near you</h2></div><button class="text-button" data-page="jobs" data-i18n="viewAll">View all →</button></div>
+        <div id="dashboardJobs" class="job-grid"></div>
+        <div class="info-strip"><span class="info-icon">ⓘ</span><p><b data-i18n="important">Important:</b> <span data-i18n="sosDisclaimer">SOS is a demo workflow until connected to an approved emergency response service. In a real emergency in India, call 112.</span></p></div>
+      </section>
+
+      <section class="page" id="page-safety">
+        <div class="page-heading"><div><p class="eyebrow" data-i18n="womenSafety">WOMEN SAFETY</p><h1 data-i18n="safetyDashboard">Safety dashboard</h1><p class="muted" data-i18n="safetySub">Quick access to trusted contacts and emergency support.</p></div><span class="status-pill"><i></i><span data-i18n="ready">Ready</span></span></div>
+        <div class="safety-layout">
+          <div class="sos-card"><div class="sos-ring"><button id="sosBtn" class="sos-button">SOS</button></div><h2 data-i18n="needHelp">Need emergency help?</h2><p data-i18n="sosPress">Press SOS to prepare an alert and share your location.</p><button id="cancelSosBtn" class="btn btn-outline hidden" data-i18n="cancel">Cancel</button><small data-i18n="sosSafetyNote">Use only in a genuine emergency. This website cannot contact police automatically.</small></div>
+          <div class="safety-side"><div class="stat-card"><span class="stat-icon">⌖</span><div><b data-i18n="yourLocation">Your location</b><p id="locationStatus" data-i18n="locationNotShared">Not shared</p></div><button id="getLocationBtn" class="small-action" data-i18n="shareLocation">Get location</button></div><div class="stat-card"><span class="stat-icon">☎</span><div><b data-i18n="controlRoom">Emergency help</b><p data-i18n="call112">India emergency number: 112</p></div><a class="small-action" href="tel:112" data-i18n="callNow">Call now</a></div><div class="stat-card"><span class="stat-icon">♡</span><div><b data-i18n="trustedContacts">Trusted contacts</b><p id="contactCount">0 contacts added</p></div><button class="small-action" data-page="contacts" data-i18n="manage">Manage</button></div></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="history">HISTORY</p><h2 data-i18n="recentAlerts">Recent alerts</h2></div></div><div id="alertHistory" class="simple-list"></div>
+      </section>
+
+      <section class="page" id="page-contacts">
+        <div class="page-heading"><div><p class="eyebrow" data-i18n="womenSafety">WOMEN SAFETY</p><h1 data-i18n="emergencyContacts">Emergency contacts</h1><p class="muted" data-i18n="contactsSub">Add people you trust so you can reach them quickly.</p></div></div>
+        <div class="form-card"><form id="contactForm" class="inline-form"><div class="field"><label for="contactName" data-i18n="contactName">Contact name</label><input id="contactName" required placeholder="e.g. Amma"></div><div class="field"><label for="contactRelation" data-i18n="relationship">Relationship</label><input id="contactRelation" placeholder="Mother / Friend"></div><div class="field"><label for="contactPhone" data-i18n="phone">Phone number</label><input id="contactPhone" type="tel" pattern="[0-9+() -]{7,18}" required placeholder="+91 98765 43210"></div><button class="btn btn-primary" type="submit" data-i18n="addContact">Add contact</button></form></div>
+        <div id="contactsList" class="contact-grid"></div>
+      </section>
+
+      <section class="page" id="page-jobs">
+        <div class="page-heading"><div><p class="eyebrow" data-i18n="ruralEmployment">RURAL EMPLOYMENT</p><h1 data-i18n="findJobs">Find jobs</h1><p class="muted" data-i18n="jobsSub">Discover local work and flexible opportunities.</p></div><button class="btn btn-primary" id="postJobBtn" data-i18n="postJob">Post a job</button></div>
+        <div class="filter-bar"><input id="jobSearch" placeholder="Search job title or skill"><select id="districtFilter"><option value="">All districts</option><option>Chennai</option><option>Coimbatore</option><option>Erode</option><option>Madurai</option><option>Theni</option><option>Trichy</option><option>Salem</option></select><select id="workTypeFilter"><option value="">All work types</option><option>Full-time</option><option>Part-time</option><option>Work from home</option></select></div>
+        <div id="jobsList" class="job-grid"></div>
+      </section>
+
+      <section class="page" id="page-applications">
+        <div class="page-heading"><div><p class="eyebrow" data-i18n="ruralEmployment">RURAL EMPLOYMENT</p><h1 data-i18n="myApplications">My applications</h1><p class="muted" data-i18n="applicationsSub">Track the jobs you have applied for.</p></div></div><div id="applicationsList" class="simple-list"></div>
+      </section>
+
+      <section class="page" id="page-training">
+        <div class="page-heading"><div><p class="eyebrow" data-i18n="ruralEmployment">RURAL EMPLOYMENT</p><h1 data-i18n="skillTraining">Skill training</h1><p class="muted" data-i18n="trainingSub">Build practical skills for new opportunities.</p></div></div><div class="training-grid" id="trainingList"></div>
+      </section>
+
+      <section class="page" id="page-marketplace">
+        <div class="page-heading"><div><p class="eyebrow" data-i18n="ruralEmployment">RURAL EMPLOYMENT</p><h1 data-i18n="marketplace">Women marketplace</h1><p class="muted" data-i18n="marketSub">A place to showcase locally made products and services.</p></div><button class="btn btn-primary" id="addProductBtn" data-i18n="addProduct">Add product</button></div><div id="marketList" class="job-grid"></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-heading"><div><p class="eyebrow" data-i18n="account">ACCOUNT</p><h1 data-i18n="profile">My profile</h1><p class="muted" data-i18n="profileSub">Keep your details up to date.</p></div></div>
+        <div class="profile-layout"><div class="profile-card"><div class="profile-avatar" id="profileInitial">U</div><h2 id="profileDisplayName">User</h2><p id="profileDisplayEmail" class="muted"></p><span class="role-chip" id="profileRole">Job seeker</span></div><form id="profileForm" class="form-card profile-form"><div class="field"><label for="profileName" data-i18n="fullName">Full name</label><input id="profileName" required></div><div class="field"><label for="profilePhone" data-i18n="phone">Phone number</label><input id="profilePhone" type="tel"></div><div class="field"><label for="profileDistrict" data-i18n="district">District</label><select id="profileDistrict"><option value="">Select district</option><option>Chennai</option><option>Coimbatore</option><option>Erode</option><option>Madurai</option><option>Theni</option><option>Trichy</option><option>Salem</option><option>Other</option></select></div><div class="field"><label for="profileArea" data-i18n="villageArea">Village / Area</label><input id="profileArea" placeholder="Your village or area"></div><div class="field"><label for="profileSkills" data-i18n="skills">Skills</label><input id="profileSkills" placeholder="Tailoring, computer basics..."></div><button class="btn btn-primary" type="submit" data-i18n="saveChanges">Save changes</button></form></div>
+      </section>
+
+      <section class="page" id="page-about"><div class="about-hero"><p class="eyebrow" data-i18n="about">ABOUT US</p><h1 data-i18n="aboutTitle">Safety, opportunity and dignity for every woman.</h1><p data-i18n="aboutText">Women Safety & Rural Employment Agency is a Tamil Nadu-focused concept platform connecting women with safety resources, local jobs, skill training and self-employment opportunities.</p></div><div class="about-columns"><article><span>♡</span><h2 data-i18n="ourSafety">Women safety</h2><p data-i18n="ourSafetyText">Quick access to trusted contacts, location sharing and emergency guidance.</p></article><article><span>▣</span><h2 data-i18n="ourJobs">Rural employment</h2><p data-i18n="ourJobsText">Local job discovery, applications, training and self-employment support.</p></article><article><span>✧</span><h2 data-i18n="ourGoal">Our goal</h2><p data-i18n="ourGoalText">Help women become safer, more skilled and economically self-reliant.</p></article></div></section>
+
+      <section class="page" id="page-admin"><div class="page-heading"><div><p class="eyebrow">ADMIN</p><h1>Admin dashboard</h1><p class="muted">Manage demo jobs and review platform activity.</p></div></div><div class="admin-stats" id="adminStats"></div><div class="form-card"><h2>Post a job</h2><form id="adminJobForm" class="admin-job-form"><div class="field"><label>Job title</label><input id="newJobTitle" required></div><div class="field"><label>District</label><input id="newJobDistrict" required></div><div class="field"><label>Work type</label><select id="newJobType"><option>Full-time</option><option>Part-time</option><option>Work from home</option></select></div><div class="field"><label>Salary / pay</label><input id="newJobSalary" placeholder="e.g. ₹8,000 / month"></div><div class="field"><label>Description</label><input id="newJobDescription" required></div><button class="btn btn-primary" type="submit">Publish job</button></form></div></section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Mobile navigation"><button class="bottom-link active" data-page="safety"><span>♡</span><small data-i18n="safetyShort">Safety</small></button><button class="bottom-link" data-page="jobs"><span>▣</span><small data-i18n="employmentShort">Employment</small></button><button class="bottom-link" data-page="profile"><span>♙</span><small data-i18n="profile">Profile</small></button></nav>
+    <footer class="site-footer">© <span id="year"></span> Women Safety & Rural Employment Agency · <span data-i18n="footerLine">Strong Women • Strong Tamil Nadu</span></footer>
+  </div>
+
+  <dialog id="jobDialog" class="modal"><form method="dialog" class="modal-close-row"><button class="modal-close" aria-label="Close">×</button></form><div id="jobDialogContent"></div></dialog>
+  <dialog id="genericDialog" class="modal"><form method="dialog" class="modal-close-row"><button class="modal-close" aria-label="Close">×</button></form><div id="genericDialogContent"></div></dialog>
+
+  <script type="module" src="js/firebase.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

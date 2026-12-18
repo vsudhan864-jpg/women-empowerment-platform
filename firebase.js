@@ -6,12 +6,13 @@ import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, query, 
 import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+    apiKey: "AIzaSyBvuAe2_LEZw6PthZG8XL-EUkHiZuSrb5s",
+    authDomain: "women-empowerment-1f41a.firebaseapp.com",
+    projectId: "women-empowerment-1f41a",
+    storageBucket: "women-empowerment-1f41a.firebasestorage.app",
+    messagingSenderId: "988591826630",
+    appId: "1:988591826630:web:8419ce7817baa4698899c7",
+    measurementId: "G-66789YCQ6Q"
 };
 const configured = firebaseConfig.apiKey !== "YOUR_API_KEY" && firebaseConfig.projectId !== "YOUR_PROJECT_ID";
 let auth, db, storage;

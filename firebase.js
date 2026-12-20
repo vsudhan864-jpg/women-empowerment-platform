@@ -1,9 +1,5 @@
 // Firebase setup: paste your project's web app configuration below.
 // If the configuration is empty, the website runs in local demo mode using this browser's localStorage.
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
 const firebaseConfig = {
   apiKey: "YOUR_API_KEY",
   authDomain: "YOUR_AUTH_DOMAIN",
@@ -14,9 +10,23 @@ const firebaseConfig = {
 };
 const configured = firebaseConfig.apiKey !== "YOUR_API_KEY" && firebaseConfig.projectId !== "YOUR_PROJECT_ID";
 let auth, db, storage;
+let onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile;
+let doc, setDoc, getDoc, collection, addDoc, getDocs, query, orderBy, serverTimestamp;
+let ref, uploadBytes, getDownloadURL;
 if (configured) {
+  const [{ initializeApp }, authModule, firestoreModule, storageModule] = await Promise.all([
+    import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js")
+  ]);
+  ({ onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } = authModule);
+  ({ doc, setDoc, getDoc, collection, addDoc, getDocs, query, orderBy, serverTimestamp } = firestoreModule);
+  ({ ref, uploadBytes, getDownloadURL } = storageModule);
   const app = initializeApp(firebaseConfig);
-  auth = getAuth(app); db = getFirestore(app); storage = getStorage(app);
+  auth = authModule.getAuth(app);
+  db = firestoreModule.getFirestore(app);
+  storage = storageModule.getStorage(app);
 }
 export const firebaseReady = configured;
 export { auth, db, storage, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile, doc, setDoc, getDoc, collection, addDoc, getDocs, query, orderBy, serverTimestamp, ref, uploadBytes, getDownloadURL };
